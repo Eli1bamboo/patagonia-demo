@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
+import { PhrasesProvider } from './context/PhrasesContext';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('renders app', () => {
+  render(
+    <PhrasesProvider>
+      <App />
+    </PhrasesProvider>
+  );
+
+  expect(screen.getByText('Phrase Manager')).toBeInTheDocument();
+  expect(screen.getByPlaceholderText('Add a phrase...')).toBeInTheDocument();
+  expect(screen.getByPlaceholderText('Search phrases...')).toBeInTheDocument();
 });

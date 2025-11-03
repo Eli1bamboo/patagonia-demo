@@ -1,4 +1,30 @@
-# Getting Started with Create React App
+# Phrase Manager Demo
+
+Simple phrase management app demo built with React. Lets you add, search, and delete phrases with a clean UI.
+
+## Docs
+
+### State Management
+Uses React Context API to manage state centrally to avoid prop drilling. `PhrasesContext` handles phrase operations, search, and filtering in one place.
+
+### Performance Optimizations
+
+**Memoization**: `useMemo` caches the filtered phrases list and context value to recompute only when needed.
+
+**Callbacks**: `addPhrase` and `deletePhrase` are wrapped with `useCallback` to keep references stable, which pairs well with `React.memo` on child components.
+
+**React.memo**: The `PhraseCard` component is memoized so individual cards don't re-render when unrelated state changes.
+
+### Custom Hooks
+Created a `useCardsCount` hook to format the phrase count text. It memoizes the formatted string to avoid recalculation each render.
+
+### Testing
+Tests use React Testing Library with Jest.
+
+### Styling
+Tailwind CSS with responsive layout.
+
+---
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
